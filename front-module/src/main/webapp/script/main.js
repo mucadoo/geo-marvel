@@ -1,6 +1,6 @@
 function init() {
-    meuMapa = new ol.Map({
-        target: 'MeuMapa',
+    var myMap = new ol.Map({
+        target: 'MyMap',
         renderer: 'canvas',
         view: new ol.View({
             projection: 'EPSG:900913',
@@ -11,15 +11,15 @@ function init() {
     var openStreetMapLayer = new ol.layer.Tile({
         source: new ol.source.OSM()
     });
-    meuMapa.addLayer(openStreetMapLayer);
-    return meuMapa;
+    myMap.addLayer(openStreetMapLayer);
+    return myMap;
 }
 
-function addPonto(meuMapa, lat, long, idUsu) {
+function addPoint(myMap, lat, lon, userId) {
     var iconFeature = new ol.Feature({
-        geometry: new ol.geom.Point([long, lat]),
+        geometry: new ol.geom.Point([lon, lat]),
         name: 'place',
-        id: idUsu
+        id: userId
     });
     var iconStyle = new ol.style.Style({
         image: new ol.style.Icon(({
@@ -37,27 +37,27 @@ function addPonto(meuMapa, lat, long, idUsu) {
     var vectorLayer = new ol.layer.Vector({
         source: vectorSource
     });
-    meuMapa.addLayer(vectorLayer);
+    myMap.addLayer(vectorLayer);
 }
 
-function finalize(meuMapa) {
+function finalize(myMap) {
     var element = document.getElementById('popup');
     var popup = new ol.Overlay({
         element: element,
         positioning: 'bottom-center',
         stopEvent: false
     });
-    meuMapa.addOverlay(popup);
-    meuMapa.on('click', function (evt) {
-        var feature = meuMapa.forEachFeatureAtPixel(evt.pixel,
-                function (feature, layer) {
-                    return feature;
-                });
+    myMap.addOverlay(popup);
+    myMap.on('click', function (evt) {
+        var feature = myMap.forEachFeatureAtPixel(evt.pixel,
+            function (feature, layer) {
+                return feature;
+            });
         if (feature) {
             popup.setPosition(evt.coordinate);
-            var idUsu = feature.get('id');
-            var urlString = 'http://localhost:8080/WebRest/services/usumarvel/';
-            urlString = urlString.concat(idUsu);
+            var userId = feature.get('id');
+            var urlString = 'http://localhost:8080/WebRest/services/userplusmarvel/';
+            urlString = urlString.concat(userId);
             $.ajax({
                 url: urlString,
                 data: {
@@ -67,9 +67,9 @@ function finalize(meuMapa) {
                     $(element).popover({
                         'placement': 'top',
                         'html': true,
-                        'content': "<p><strong>" + data.nome + " " + data.sobrenome + " - " + data.characterName + "</strong></p>\
+                        'content': "<p><strong>" + data.firstName + " " + data.lastName + " - " + data.characterName + "</strong></p>\
                             <img class='img-thumbnail img-responsive pull-left' src='" + data.characterImg + "'>\
-                            <p><strong>Descrição:</strong><small> " + data.characterDesc + "</small></p>"
+                            <p><strong>Description:</strong><small> " + data.characterDesc + "</small></p>"
                     });
                     $(element).popover('show');
                 },
@@ -82,11 +82,11 @@ function finalize(meuMapa) {
             $(element).popover('destroy');
         }
     });
-    var target = meuMapa.getTarget();
+    var target = myMap.getTarget();
     var jTarget = typeof target === "string" ? $("#" + target) : $(target);
-    $(meuMapa.getViewport()).on('mousemove', function (e) {
-        var pixel = meuMapa.getEventPixel(e.originalEvent);
-        var hit = meuMapa.forEachFeatureAtPixel(pixel, function (feature, layer) {
+    $(myMap.getViewport()).on('mousemove', function (e) {
+        var pixel = myMap.getEventPixel(e.originalEvent);
+        var hit = myMap.forEachFeatureAtPixel(pixel, function (feature, layer) {
             return true;
         });
         if (hit) {

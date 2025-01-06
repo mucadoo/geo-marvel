@@ -12,6 +12,8 @@ services:
       JAVA_OPTS: "-Djboss.bind.address=0.0.0.0"
       MARVEL_API_KEY_PUBLIC: "${MARVEL_API_KEY_PUBLIC}"
       MARVEL_API_KEY_PRIVATE: "${MARVEL_API_KEY_PRIVATE}"
+      DB_USER: "${DB_USER}"
+      DB_PASSWORD: "${DB_PASSWORD}"
     env_file:
       - .env
 
@@ -30,7 +32,9 @@ services:
       - derby
     environment:
       FLYWAY_URL: jdbc:derby://derby:1527/exampleDB;create=true
-      FLYWAY_USER: ""
-      FLYWAY_PASSWORD: ""
+      FLYWAY_USER: "${DB_USER}"
+      FLYWAY_PASSWORD: "${DB_PASSWORD}"
+      FLYWAY_LOCATIONS: filesystem:/flyway/sql
     volumes:
-      - ./sql:/flyway/sql
+      - ./ejb-module/src/main/resources/db/migration:/flyway/sql
+    command: -baselineOnMigrate=true migrate
