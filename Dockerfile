@@ -1,5 +1,5 @@
 # Stage 1: Build the project using Maven
-FROM maven:3.8.8-eclipse-temurin-8 as builder
+FROM maven:3.8.8-eclipse-temurin-8 AS builder
 
 # Set the working directory inside the container
 WORKDIR /app

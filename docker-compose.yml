@@ -10,8 +10,10 @@ services:
       - "9990:9990"
     environment:
       JAVA_OPTS: "-Djboss.bind.address=0.0.0.0"
-      MARVEL_API_KEY_PUBLIC: ""
-      MARVEL_API_KEY_PRIVATE: ""
+      MARVEL_API_KEY_PUBLIC: "${MARVEL_API_KEY_PUBLIC}"
+      MARVEL_API_KEY_PRIVATE: "${MARVEL_API_KEY_PRIVATE}"
+    env_file:
+      - .env
 
   derby:
     build:
@@ -22,13 +24,13 @@ services:
     ports:
       - "1527:1527"
 
-#  flyway:
-#    image: flyway/flyway:latest
-#    depends_on:
-#      - derby
-#    environment:
-#      FLYWAY_URL: jdbc:derby://derby:1527/exampleDB;create=true
-#      FLYWAY_USER: ""
-#      FLYWAY_PASSWORD: ""
-#    volumes:
-#      - ./sql:/flyway/sql
+  flyway:
+    image: flyway/flyway:latest
+    depends_on:
+      - derby
+    environment:
+      FLYWAY_URL: jdbc:derby://derby:1527/exampleDB;create=true
+      FLYWAY_USER: ""
+      FLYWAY_PASSWORD: ""
+    volumes:
+      - ./sql:/flyway/sql

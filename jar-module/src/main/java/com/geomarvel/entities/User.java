@@ -1,40 +1,42 @@
 package com.geomarvel.entities;
 
+import lombok.Data;
 import javax.persistence.*;
+import javax.xml.bind.annotation.*;
 import java.io.Serializable;
 
+@XmlRootElement(name = "user")
+@XmlAccessorType(XmlAccessType.FIELD)
 @Entity
-@Table(name = "\"User\"")
+@Table(name = "tb_user")
+@Data
 public class User implements Serializable {
-    private static final long serialVersionUID = 1L; // Optional but recommended
+    private static final long serialVersionUID = 1L;
 
+    @XmlAttribute
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    private String name;
-    private String email;
+    @Column(name = "user_id")
+    @SequenceGenerator(name = "userGenerator", sequenceName = "user_id_sequence", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "userGenerator")
+    private int id;
 
-    public Long getId() {
-        return id;
-    }
+    @XmlElement
+    @Column(name = "first_name")
+    private String firstName;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    @XmlElement
+    @Column(name = "last_name")
+    private String lastName;
 
-    public String getName() {
-        return name;
-    }
+    @XmlElement
+    @Column(name = "username")
+    private String username;
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    @XmlElement
+    @Column(name = "password_hash")
+    private String passwordHash;
 
-    public String getEmail() {
-        return email;
-    }
+    @Column(name = "marvel_id")
+    private int characterId;
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
 }

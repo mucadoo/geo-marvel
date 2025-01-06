@@ -12,6 +12,7 @@
         <module>jar-module</module>
         <module>rest-api-module</module>
         <module>ear-module</module>
+        <module>front-module</module>
     </modules>
 
 </project>
