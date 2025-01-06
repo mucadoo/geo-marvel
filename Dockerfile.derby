@@ -1,0 +1,19 @@
+FROM openjdk:8-jdk
+
+# Download and install Derby
+RUN curl -O https://downloads.apache.org//db/derby/db-derby-10.14.2.0/db-derby-10.14.2.0-bin.zip \
+    && unzip db-derby-10.14.2.0-bin.zip -d /opt/derby \
+    && rm db-derby-10.14.2.0-bin.zip
+
+# Set environment variables
+ENV DERBY_HOME /opt/derby/db-derby-10.14.2.0-bin
+ENV PATH $DERBY_HOME/bin:$PATH
+
+# Create a directory for the database
+RUN mkdir -p /opt/derby/db
+
+# Expose the Derby network server port
+EXPOSE 1527
+
+# Start the Derby network server
+CMD ["startNetworkServer", "-noSecurityManager", "-h", "0.0.0.0"]

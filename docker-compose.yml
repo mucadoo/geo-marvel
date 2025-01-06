@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  wildfly:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+      - "9990:9990"
+    environment:
+      JAVA_OPTS: "-Djboss.bind.address=0.0.0.0"
+      MARVEL_API_KEY_PUBLIC: ""
+      MARVEL_API_KEY_PRIVATE: ""
+
+  derby:
+    build:
+      context: .
+      dockerfile: Dockerfile.derby
+    volumes:
+      - ./derby-data:/opt/derby/db
+    ports:
+      - "1527:1527"
+
+#  flyway:
+#    image: flyway/flyway:latest
+#    depends_on:
+#      - derby
+#    environment:
+#      FLYWAY_URL: jdbc:derby://derby:1527/exampleDB;create=true
+#      FLYWAY_USER: ""
+#      FLYWAY_PASSWORD: ""
+#    volumes:
+#      - ./sql:/flyway/sql

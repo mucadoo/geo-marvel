@@ -1,0 +1,12 @@
+embed-server --server-config=standalone.xml --std-out=echo
+
+# Add the Derby module
+module add --name=org.apache.derby --resources=/opt/jboss/wildfly/derby/db-derby-10.14.2.0-bin/lib/derbyclient.jar --dependencies=javax.api,javax.transaction.api
+
+# Add the Derby JDBC driver
+/subsystem=datasources/jdbc-driver=derby:add(driver-name=derby,driver-module-name=org.apache.derby,driver-xa-datasource-class-name=org.apache.derby.jdbc.ClientXADataSource,driver-class-name=org.apache.derby.jdbc.ClientDriver)
+
+# Add the Derby datasource
+data-source add --name=DerbyDS --jndi-name=java:jboss/datasources/DerbyDS --driver-name=derby --connection-url=jdbc:derby://derby:1527/exampleDB;create=true --use-java-context=true --enabled=true
+
+stop-embedded-server
