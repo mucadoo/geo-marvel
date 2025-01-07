@@ -20,4 +20,10 @@ EXPOSE 1527
 
 HEALTHCHECK CMD nc -z localhost 1527 || exit 1
 
-CMD ["java", "-Dderby.stream.error.field=java.lang.System.out", "org.apache.derby.drda.NetworkServerControl", "start", "-h", "0.0.0.0"]
+# Copy the init_db.sh script and make it executable
+COPY derby-setup.sh /app/derby-setup.sh
+RUN chmod +x /app/derby-setup.sh
+
+CMD ["/app/derby-setup.sh"]
+
+#CMD ["java", "-Dderby.stream.error.field=java.lang.System.out", "org.apache.derby.drda.NetworkServerControl", "start", "-h", "0.0.0.0"]

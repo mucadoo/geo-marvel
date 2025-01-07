@@ -14,8 +14,11 @@ services:
       MARVEL_API_KEY_PRIVATE: "${MARVEL_API_KEY_PRIVATE}"
       DB_USER: "${DB_USER}"
       DB_PASSWORD: "${DB_PASSWORD}"
+      DB_NAME: "${DB_NAME}"
     env_file:
       - .env
+    depends_on:
+      - flyway
 
   derby:
     build:
@@ -23,17 +26,31 @@ services:
       dockerfile: Dockerfile.derby
     ports:
       - "1527:1527"
+    environment:
+      DB_USER: "${DB_USER}"
+      DB_PASSWORD: "${DB_PASSWORD}"
+      DB_NAME: "${DB_NAME}"
 
   flyway:
-    image: flyway/flyway:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.flyway
     depends_on:
       derby:
         condition: service_healthy
     environment:
-      FLYWAY_URL: jdbc:derby://localhost:1527/exampleDB;create=true
+      FLYWAY_URL: jdbc:derby://derby:1527/${DB_NAME}
       FLYWAY_USER: "${DB_USER}"
       FLYWAY_PASSWORD: "${DB_PASSWORD}"
       FLYWAY_LOCATIONS: filesystem:/flyway/sql
+      FLYWAY_DRIVER: org.apache.derby.jdbc.ClientDriver
     volumes:
       - ./ejb-module/src/main/resources/db/migration:/flyway/sql
-    command: -baselineOnMigrate=true migrate
+    entrypoint: ["flyway", "migrate"]
+    restart: "no"
+#    healthcheck:
+#      test: ["CMD", "flyway", "info"]
+#      interval: 10s
+#      timeout: 10s
+#      retries: 3
+#    command: -baselineOnMigrate=true migrate
