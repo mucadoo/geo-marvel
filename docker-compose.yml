@@ -21,17 +21,16 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.derby
-    volumes:
-      - ./derby-data:/opt/derby/db
     ports:
       - "1527:1527"
 
   flyway:
     image: flyway/flyway:latest
     depends_on:
-      - derby
+      derby:
+        condition: service_healthy
     environment:
-      FLYWAY_URL: jdbc:derby://derby:1527/exampleDB;create=true
+      FLYWAY_URL: jdbc:derby://localhost:1527/exampleDB;create=true
       FLYWAY_USER: "${DB_USER}"
       FLYWAY_PASSWORD: "${DB_PASSWORD}"
       FLYWAY_LOCATIONS: filesystem:/flyway/sql

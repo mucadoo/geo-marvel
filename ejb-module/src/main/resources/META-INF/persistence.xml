@@ -1,8 +1,10 @@
 <persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence" version="2.1">
-    <persistence-unit name="examplePU">
+    <persistence-unit name="DerbyPU">
         <jta-data-source>java:jboss/datasources/DerbyDS</jta-data-source>
         <class>com.geomarvel.entities.User</class>
+        <class>com.geomarvel.entities.Position</class>
         <properties>
+            <property name="hibernate.dialect" value="org.hibernate.dialect.DerbyDialect"/>
             <property name="hibernate.hbm2ddl.auto" value="validate" />
             <property name="hibernate.show_sql" value="true" />
             <property name="hibernate.format_sql" value="true" />

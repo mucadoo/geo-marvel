@@ -8,14 +8,14 @@ import java.io.Serializable;
 @XmlRootElement(name = "user")
 @XmlAccessorType(XmlAccessType.FIELD)
 @Entity
-@Table(name = "tb_user")
+@Table(name = "user")
 @Data
 public class User implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @XmlAttribute
     @Id
-    @Column(name = "user_id")
+    @Column(name = "id")
     @SequenceGenerator(name = "userGenerator", sequenceName = "user_id_sequence", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "userGenerator")
     private int id;
@@ -36,7 +36,7 @@ public class User implements Serializable {
     @Column(name = "password_hash")
     private String passwordHash;
 
-    @Column(name = "marvel_id")
+    @Column(name = "marvel_character_id")
     private int characterId;
 
 }
