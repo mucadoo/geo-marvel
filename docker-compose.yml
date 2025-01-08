@@ -11,7 +11,7 @@ services:
     depends_on:
       derby:
         condition: service_healthy
-      activemq:
+      artemis:
         condition: service_started
     environment:
       JAVA_OPTS: "-Djboss.bind.address=0.0.0.0"
@@ -39,20 +39,19 @@ services:
       timeout: 3s
       retries: 10
 
-  activemq:
-    image: rmohr/activemq
+  artemis:
+    image: apache/activemq-artemis:latest-alpine
+    environment:
+      ARTEMIS_USER: admin
+      ARTEMIS_PASSWORD: admin
     ports:
       - "61616:61616"
       - "8161:8161"
     volumes:
-      - ./activemq.xml:/opt/activemq/conf/activemq.xml
-    environment:
-      ACTIVEMQ_ADMIN_LOGIN: admin
-      ACTIVEMQ_ADMIN_PASSWORD: admin
-      ACTIVEMQ_CONFIG_MINMEMORY: 512
-      ACTIVEMQ_CONFIG_MAXMEMORY: 2048
+      - ./broker.xml:/var/lib/artemis-instance/etc-override/broker.xml
+      - ./create-queue.sh:/etc/artemis-scripts/create-queue.sh
     healthcheck:
-      test: ["CMD-SHELL", "curl -sf http://localhost:8161/admin || exit 1"]
+      test: ["CMD-SHELL", "curl -u admin:admin -H origin:localhost http://0.0.0.0:8161/console || exit 1"]
       interval: 5s
       timeout: 3s
       retries: 10

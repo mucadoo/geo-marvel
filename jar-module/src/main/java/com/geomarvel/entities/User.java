@@ -8,7 +8,7 @@ import java.io.Serializable;
 @XmlRootElement(name = "user")
 @XmlAccessorType(XmlAccessType.FIELD)
 @Entity
-@Table(name = "user")
+@Table(name = "\"USER\"")
 @Data
 public class User implements Serializable {
     private static final long serialVersionUID = 1L;

@@ -19,10 +19,10 @@ data-source add --name=DerbyDS --jndi-name=java:jboss/datasources/DerbyDS --driv
 /subsystem=messaging-activemq/server=default/pooled-connection-factory=remote-artemis:add(entries=["java:/RemoteJmsXA","java:jboss/RemoteJmsXA"], connectors=["remote-artemis"], ha=false, user="admin", password="admin", min-pool-size=15, max-pool-size=30, statistics-enabled=true)
 
 # Add the outbound-socket-binding
-/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=remote-artemis:add(host=127.0.0.1, port=61616)
+/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=remote-artemis:add(host=artemis, port=61616)
 
 # Add the external-context binding
-/subsystem=naming/binding=java\:global\/remoteContext:add(binding-type=external-context, module=org.apache.activemq.artemis, class=javax.naming.InitialContext, environment=["java.naming.factory.initial" => "org.apache.activemq.artemis.jndi.ActiveMQInitialContextFactory", "java.naming.provider.url" => "tcp://127.0.0.1:61616", "connectionFactory.ConnectionFactory" => "tcp://127.0.0.1:61616", "queue.LogQueue" => "LogQueue"])
+/subsystem=naming/binding=java\:global\/remoteContext:add(binding-type=external-context, module=org.apache.activemq.artemis, class=javax.naming.InitialContext, environment=["java.naming.factory.initial" => "org.apache.activemq.artemis.jndi.ActiveMQInitialContextFactory", "java.naming.provider.url" => "tcp://artemis:61616", "connectionFactory.ConnectionFactory" => "tcp://artemis:61616", "queue.LogQueue" => "LogQueue"])
 
 /subsystem=naming/binding=java\:\/LogQueue:add(binding-type=lookup, lookup=java\:global\/remoteContext\/LogQueue)
 

@@ -67,7 +67,7 @@ public class UserResource {
         boolean isReader = sc.isUserInRole("reader");
         boolean isAdministrator = sc.isUserInRole("administrator");
         Principal p = sc.getUserPrincipal();
-        LOGGER.info("Principal " + p.getName() + " belongs to reader, administrator roles: " + isReader + ", " + isAdministrator);
+        //LOGGER.info("Principal " + p.getName() + " belongs to reader, administrator roles: " + isReader + ", " + isAdministrator);
     }
 
     private UserService lookupUserService() {

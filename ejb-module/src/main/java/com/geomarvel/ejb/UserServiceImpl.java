@@ -34,7 +34,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<User> list() {
-        Query query = em.createQuery("FROM User u");
+        Query query = em.createQuery("FROM \"USER\" u");
         return query.getResultList();
     }
 
@@ -45,7 +45,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public List<User> findUserByName(String name) {
-        Query query = em.createQuery("SELECT u FROM User u WHERE u.firstName = :name");
+        Query query = em.createQuery("SELECT u FROM \"USER\" u WHERE u.firstName = :name");
         query.setParameter("name", name);
         return query.getResultList();
     }
@@ -71,7 +71,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public boolean authenticate(String username, String password) {
-        Query query = em.createQuery("FROM User u WHERE u.username = :username");
+        Query query = em.createQuery("FROM \"USER\" u WHERE u.username = :username");
         query.setParameter("username", username);
         List<User> list = query.getResultList();
         if (list.size() != 1) {
@@ -88,7 +88,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User changePassword(String username, String oldPassword, String newPassword) {
-        Query query = em.createQuery("FROM User u WHERE u.username = :username");
+        Query query = em.createQuery("FROM \"USER\" u WHERE u.username = :username");
         query.setParameter("username", username);
         List<User> list = query.getResultList();
         if (list.size() != 1) {
