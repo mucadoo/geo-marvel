@@ -9,6 +9,9 @@ module add --name=org.apache.derby --resources=/opt/jboss/wildfly/derby/db-derby
 # Add the Derby datasource
 data-source add --name=DerbyDS --jndi-name=java:jboss/datasources/DerbyDS --driver-name=derby --connection-url=jdbc:derby://derby:1527/${env.DB_NAME} --user-name=${env.DB_USER} --password=${env.DB_PASSWORD} --use-java-context=true --enabled=true
 
+# Disable multicast in mod_cluster
+/subsystem=modcluster/mod-cluster-config=configuration:write-attribute(name=advertise, value=false)
+
 # Add the remote-connector
 /subsystem=messaging-activemq/server=default/remote-connector=remote-artemis:add(socket-binding=remote-artemis)
 
@@ -16,11 +19,11 @@ data-source add --name=DerbyDS --jndi-name=java:jboss/datasources/DerbyDS --driv
 /subsystem=messaging-activemq/server=default/pooled-connection-factory=remote-artemis:add(entries=["java:/RemoteJmsXA","java:jboss/RemoteJmsXA"], connectors=["remote-artemis"], ha=false, user="admin", password="admin", min-pool-size=15, max-pool-size=30, statistics-enabled=true)
 
 # Add the outbound-socket-binding
-/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=remote-artemis:add(host=127.0.0.1, port=5445)
+/socket-binding-group=standard-sockets/remote-destination-outbound-socket-binding=remote-artemis:add(host=127.0.0.1, port=61616)
 
 # Add the external-context binding
-/subsystem=naming/binding=java\:global\/remoteContext:add(binding-type=external-context, module=org.apache.activemq.artemis, class=javax.naming.InitialContext, environment=["java.naming.factory.initial" => "org.apache.activemq.artemis.jndi.ActiveMQInitialContextFactory", "java.naming.provider.url" => "tcp://127.0.0.1:5445", "connectionFactory.ConnectionFactory" => "tcp://127.0.0.1:5445", "queue.logQueue" => "logQueue"])
+/subsystem=naming/binding=java\:global\/remoteContext:add(binding-type=external-context, module=org.apache.activemq.artemis, class=javax.naming.InitialContext, environment=["java.naming.factory.initial" => "org.apache.activemq.artemis.jndi.ActiveMQInitialContextFactory", "java.naming.provider.url" => "tcp://127.0.0.1:61616", "connectionFactory.ConnectionFactory" => "tcp://127.0.0.1:61616", "queue.LogQueue" => "LogQueue"])
 
-/subsystem=naming/binding=java\:global\/logQueue:add(binding-type=lookup, lookup=java\:global\/remoteContext\/logQueue)
+/subsystem=naming/binding=java\:\/LogQueue:add(binding-type=lookup, lookup=java\:global\/remoteContext\/LogQueue)
 
 stop-embedded-server
