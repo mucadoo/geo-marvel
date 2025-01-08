@@ -1,4 +1,4 @@
-embed-server --server-config=standalone.xml --std-out=echo
+embed-server --server-config=standalone-full.xml --std-out=echo
 
 # Add the Derby module
 module add --name=org.apache.derby --resources=/opt/jboss/wildfly/derby/db-derby-10.14.2.0-bin/lib/derbyclient.jar --dependencies=javax.api,javax.transaction.api
@@ -7,6 +7,12 @@ module add --name=org.apache.derby --resources=/opt/jboss/wildfly/derby/db-derby
 /subsystem=datasources/jdbc-driver=derby:add(driver-name=derby,driver-module-name=org.apache.derby,driver-xa-datasource-class-name=org.apache.derby.jdbc.ClientXADataSource,driver-class-name=org.apache.derby.jdbc.ClientDriver)
 
 # Add the Derby datasource
-data-source add --name=DerbyDS --jndi-name=java:jboss/datasources/DerbyDS --driver-name=derby --connection-url=jdbc:derby://localhost:1527/${env.DB_NAME} --user-name=${env.DB_USER} --password=${env.DB_PASSWORD} --use-java-context=true --enabled=true
+data-source add --name=DerbyDS --jndi-name=java:jboss/datasources/DerbyDS --driver-name=derby --connection-url=jdbc:derby://derby:1527/${env.DB_NAME} --user-name=${env.DB_USER} --password=${env.DB_PASSWORD} --use-java-context=true --enabled=true
+
+# Add the ActiveMQ resource adapter
+/subsystem=resource-adapters/resource-adapter=activemq-rar.rar:add(module=org.apache.activemq.artemis)
+/subsystem=resource-adapters/resource-adapter=activemq-rar.rar/config-properties=ServerUrl:add(value=tcp://activemq:61616)
+/subsystem=resource-adapters/resource-adapter=activemq-rar.rar/connection-definitions=activemq-ra:add(class-name=org.apache.activemq.ra.ActiveMQRAConnectionFactoryImpl, jndi-name=java:/JmsXA, enabled=true, use-java-context=true)
+/subsystem=resource-adapters/resource-adapter=activemq-rar.rar/admin-objects=LogQueue:add(class-name=org.apache.activemq.command.ActiveMQQueue, jndi-name=java:/jms/queue/LogQueue)
 
 stop-embedded-server

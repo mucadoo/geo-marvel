@@ -18,26 +18,26 @@ public class Position implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @Column(name = "position_id")
-    @SequenceGenerator(name = "positionGenerator", sequenceName = "position_id_sequence", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "positionGenerator")
+    @Column(name = "id")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @XmlElement(name = "timestamp")
     @XmlJavaTypeAdapter(TimestampAdapter.class)
+    @Transient
     private Timestamp timestamp;
 
     @XmlElement(name = "user_id")
-    @Column(name = "position_user_id")
+    @Column(name = "user_id")
     private int userId;
 
     @XmlElement(name = "latitude")
     @Column(name = "latitude")
-    private String latitude;
+    private double latitude;
 
     @XmlElement(name = "longitude")
     @Column(name = "longitude")
-    private String longitude;
+    private double longitude;
 
     public Position() {
     }

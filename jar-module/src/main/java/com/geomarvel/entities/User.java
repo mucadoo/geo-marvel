@@ -16,8 +16,7 @@ public class User implements Serializable {
     @XmlAttribute
     @Id
     @Column(name = "id")
-    @SequenceGenerator(name = "userGenerator", sequenceName = "user_id_sequence", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "userGenerator")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @XmlElement
