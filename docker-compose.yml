@@ -11,6 +11,8 @@ services:
     depends_on:
       derby:
         condition: service_healthy
+      activemq:
+        condition: service_started
     environment:
       JAVA_OPTS: "-Djboss.bind.address=0.0.0.0"
       MARVEL_API_KEY_PUBLIC: "${MARVEL_API_KEY_PUBLIC}"
@@ -33,6 +35,24 @@ services:
       DB_NAME: "${DB_NAME}"
     healthcheck:
       test: ["CMD-SHELL", "/app/check-derby-health.sh"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  activemq:
+    image: rmohr/activemq
+    ports:
+      - "61616:61616"
+      - "8161:8161"
+    volumes:
+      - ./activemq.xml:/opt/activemq/conf/activemq.xml
+    environment:
+      ACTIVEMQ_ADMIN_LOGIN: admin
+      ACTIVEMQ_ADMIN_PASSWORD: admin
+      ACTIVEMQ_CONFIG_MINMEMORY: 512
+      ACTIVEMQ_CONFIG_MAXMEMORY: 2048
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8161/admin || exit 1"]
       interval: 5s
       timeout: 3s
       retries: 10

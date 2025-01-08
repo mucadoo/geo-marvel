@@ -57,5 +57,5 @@ RUN rm -rf /opt/jboss/wildfly/standalone/configuration/standalone_xml_history/cu
 # Expose WildFly ports
 EXPOSE 8080 9990
 
-# Start WildFly in standalone mode, binding to all interfaces
-CMD ["sh", "-c", "flyway -url=jdbc:derby://derby:1527/${DB_NAME} -user=${DB_USER} -password=${DB_PASSWORD} -locations=filesystem:/opt/jboss/wildfly/db/migration migrate && bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0"]
+# Start WildFly in standalone-full-ha mode, binding to all interfaces
+CMD ["sh", "-c", "flyway -url=jdbc:derby://derby:1527/${DB_NAME} -user=${DB_USER} -password=${DB_PASSWORD} -locations=filesystem:/opt/jboss/wildfly/db/migration migrate && bin/standalone.sh -c standalone-full-ha.xml -b 0.0.0.0 -bmanagement 0.0.0.0"]

@@ -1,4 +1,4 @@
-embed-server --server-config=standalone-full.xml --std-out=echo
+embed-server --server-config=standalone-full-ha.xml --std-out=echo
 
 # Add the Derby module
 module add --name=org.apache.derby --resources=/opt/jboss/wildfly/derby/db-derby-10.14.2.0-bin/lib/derbyclient.jar --dependencies=javax.api,javax.transaction.api
@@ -9,10 +9,30 @@ module add --name=org.apache.derby --resources=/opt/jboss/wildfly/derby/db-derby
 # Add the Derby datasource
 data-source add --name=DerbyDS --jndi-name=java:jboss/datasources/DerbyDS --driver-name=derby --connection-url=jdbc:derby://derby:1527/${env.DB_NAME} --user-name=${env.DB_USER} --password=${env.DB_PASSWORD} --use-java-context=true --enabled=true
 
-# Add the ActiveMQ resource adapter
-/subsystem=resource-adapters/resource-adapter=activemq-rar.rar:add(module=org.apache.activemq.artemis)
-/subsystem=resource-adapters/resource-adapter=activemq-rar.rar/config-properties=ServerUrl:add(value=tcp://activemq:61616)
-/subsystem=resource-adapters/resource-adapter=activemq-rar.rar/connection-definitions=activemq-ra:add(class-name=org.apache.activemq.ra.ActiveMQRAConnectionFactoryImpl, jndi-name=java:/JmsXA, enabled=true, use-java-context=true)
-/subsystem=resource-adapters/resource-adapter=activemq-rar.rar/admin-objects=LogQueue:add(class-name=org.apache.activemq.command.ActiveMQQueue, jndi-name=java:/jms/queue/LogQueue)
+# Add the ActiveMQ Artemis resource adapter
+/subsystem=resource-adapters/resource-adapter=activemq-rar:add(module=org.apache.activemq.artemis, transaction-support=XATransaction)
+/subsystem=resource-adapters/resource-adapter=activemq-rar/config-properties=ServerUrl:add(value="tcp://127.0.0.1:61616")
+/subsystem=resource-adapters/resource-adapter=activemq-rar/connection-definitions=activemq-ra:add(class-name="org.apache.activemq.artemis.ra.ActiveMQRAConnectionFactoryImpl", jndi-name="java:/JmsXA", enabled=true, use-java-context=true)
+/subsystem=resource-adapters/resource-adapter=activemq-rar/admin-objects=LogQueue:add(class-name="org.apache.activemq.artemis.jms.client.ActiveMQQueue", jndi-name="java:/jms/queue/LogQueue")
+
+# Ensure the default server configuration for messaging-activemq is present
+if (outcome == success) of /subsystem=messaging-activemq:read-resource
+  echo 'messaging-activemq subsystem already exists, skipping addition'
+else
+  /subsystem=messaging-activemq:add()
+endif
+
+# Add the default server configuration for messaging-activemq
+/subsystem=messaging-activemq/server=default:add(clustered=false, security-enabled=false, persistence-enabled=false)
+
+# Add the remote-connector and pooled-connection-factory for ActiveMQ Artemis
+/subsystem=messaging-activemq/server=default/remote-connector=remote-artemis:add(socket-binding=remote-artemis)
+/subsystem=messaging-activemq/server=default/pooled-connection-factory=remote-artemis:add(entries=["java:/RemoteJmsXA","java:jboss/RemoteJmsXA"], connectors=["remote-artemis"], ha=false, user=admin, password=admin, min-pool-size=15, max-pool-size=30, statistics-enabled=true)
+
+# Add the outbound-socket-binding for ActiveMQ Artemis
+/socket-binding-group=standard-sockets/outbound-socket-binding=remote-artemis:add(remote-host=127.0.0.1, remote-port=61616)
+
+# Add the JNDI settings for looking up remote queues/topics
+/subsystem=naming/bindings=remoteContext:add(external-context=true, module=org.apache.activemq.artemis, class=javax.naming.InitialContext, environment=[("java.naming.factory.initial" => "org.apache.activemq.artemis.jndi.ActiveMQInitialContextFactory"),("java.naming.provider.url" => "tcp://127.0.0.1:5445")])
 
 stop-embedded-server
