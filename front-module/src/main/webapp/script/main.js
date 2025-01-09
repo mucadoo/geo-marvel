@@ -28,8 +28,8 @@ function addPoint(myMap, lat, lon, userId) {
             anchorXUnits: 'fraction',
             anchorYUnits: 'pixels',
             opacity: 0.75,
-            src: 'media/map-pin.svg',
-            scale: window.devicePixelRatio
+            src: 'media/map-pin.png',
+            scale: window.devicePixelRatio/2
         }))
     });
 
