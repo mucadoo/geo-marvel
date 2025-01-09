@@ -21,6 +21,7 @@ function addPoint(myMap, lat, lon, userId) {
         name: 'place',
         id: userId
     });
+
     var iconStyle = new ol.style.Style({
         image: new ol.style.Icon(({
             anchor: [0.5, 46],
@@ -31,6 +32,7 @@ function addPoint(myMap, lat, lon, userId) {
             scale: window.devicePixelRatio
         }))
     });
+
     iconFeature.setStyle(iconStyle);
     var vectorSource = new ol.source.Vector({
         features: [iconFeature]
@@ -50,12 +52,13 @@ function finalize(myMap) {
     });
     myMap.addOverlay(popup);
     myMap.on('click', function (evt) {
+        popup.setPosition(undefined);
+        $(element).popover('destroy');
         var feature = myMap.forEachFeatureAtPixel(evt.pixel,
             function (feature, layer) {
                 return feature;
             });
         if (feature) {
-            popup.setPosition(evt.coordinate);
             var userId = feature.get('id');
             var urlString = 'http://localhost:8080/rest/api/userplusmarvel/';
             urlString = urlString.concat(userId);
@@ -72,6 +75,7 @@ function finalize(myMap) {
                             <img class='img-thumbnail img-responsive pull-left' src='" + data.characterImageUrl + "'>\
                             <p><strong>Description:</strong><small> " + data.characterDescription + "</small></p>"
                     });
+                    popup.setPosition(evt.coordinate);
                     $(element).popover('show');
                 },
                 error: function (e) {

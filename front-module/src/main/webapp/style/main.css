@@ -1,11 +1,3 @@
-body{
-    overflow: hidden;
-}
-
-.container-fluid{
-    padding: 0;
-}
-
 .popover{
     width: 500px;
 }
