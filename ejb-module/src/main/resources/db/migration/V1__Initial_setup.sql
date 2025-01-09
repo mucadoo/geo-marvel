@@ -11,9 +11,9 @@ CREATE TABLE "USER"
 
 -- Insert Initial Users
 INSERT INTO "USER" (USERNAME, PASSWORD_HASH, FIRST_NAME, LAST_NAME, MARVEL_CHARACTER_ID)
-VALUES ('admin', 'hashed_password', 'Admin', 'User', 1),
-       ('john_doe', 'hashed_password_john', 'John', 'Doe', 2),
-       ('jane_doe', 'hashed_password_jane', 'Jane', 'Doe', 3);
+VALUES ('admin', 'hashed_password', 'Admin', 'User', 1009368),
+       ('john_doe', 'hashed_password_john', 'John', 'Doe', 1009220),
+       ('jane_doe', 'hashed_password_jane', 'Jane', 'Doe', 1009610);
 
 -- Create Positions Table
 CREATE TABLE POSITION

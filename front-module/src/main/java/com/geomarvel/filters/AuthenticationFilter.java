@@ -24,10 +24,11 @@ public class AuthenticationFilter implements Filter {
         HttpServletResponse res = (HttpServletResponse) response;
 
         String uri = req.getRequestURI();
+        String controlParam = req.getParameter("control");
         LOGGER.info("Requested Resource::" + uri);
 
         HttpSession session = req.getSession(false);
-        if (session == null && !(uri.endsWith("html") || uri.endsWith("LoginServlet"))) {
+        if (session == null && !(uri.endsWith("html") || uri.endsWith("LoginServlet") || (uri.contains("FrontControllerServlet") && "ListPositions".equals(controlParam)))) {
             LOGGER.warning("Unauthorized access request");
             res.sendRedirect("login.html");
         } else {

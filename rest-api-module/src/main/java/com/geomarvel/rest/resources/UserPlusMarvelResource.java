@@ -11,8 +11,9 @@ import com.geomarvel.utils.ServiceLookup;
 import javax.ws.rs.*;
 import javax.ws.rs.core.*;
 import java.io.IOException;
-import java.security.Principal;
 import java.util.logging.Logger;
+
+import static com.geomarvel.utils.Logging.logUserRoles;
 
 @Path("/userplusmarvel")
 public class UserPlusMarvelResource {
@@ -37,12 +38,4 @@ public class UserPlusMarvelResource {
         MarvelCharacter character = characterService.getCharacter(user.getCharacterId());
         return new UserPlusMarvel(user, character);
     }
-
-    private void logUserRoles(SecurityContext sc) {
-        boolean isReader = sc.isUserInRole("reader");
-        boolean isAdministrator = sc.isUserInRole("administrator");
-        Principal p = sc.getUserPrincipal();
-        LOGGER.info("Principal " + p.getName() + " belongs to reader, administrator roles: " + isReader + ", " + isAdministrator);
-    }
-
 }

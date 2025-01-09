@@ -56,7 +56,7 @@ function finalize(myMap) {
         if (feature) {
             popup.setPosition(evt.coordinate);
             var userId = feature.get('id');
-            var urlString = 'http://localhost:8080/WebRest/services/userplusmarvel/';
+            var urlString = 'http://localhost:8080/rest/api/userplusmarvel/';
             urlString = urlString.concat(userId);
             $.ajax({
                 url: urlString,

@@ -12,8 +12,9 @@ import javax.xml.bind.*;
 import java.io.IOException;
 import java.io.StringReader;
 import java.net.URI;
-import java.security.Principal;
 import java.util.logging.Logger;
+
+import static com.geomarvel.utils.Logging.logUserRoles;
 
 @Path("/user")
 public class UserResource {
@@ -25,7 +26,7 @@ public class UserResource {
     @Produces(MediaType.APPLICATION_XML)
     public User findUserById(@Context SecurityContext sc, @PathParam("id") final int id) throws IOException {
         logUserRoles(sc);
-        UserService userService = lookupUserService();
+        UserService userService = ServiceLookup.lookupService(UserService.class, JndiConstants.USER_SERVICE);
         LOGGER.info("Finding user: " + id);
         User user = userService.findUserById(id);
         if (user == null) {
@@ -39,7 +40,7 @@ public class UserResource {
     @Path("/new")
     @Consumes(MediaType.APPLICATION_XML)
     public Response createUser(String userXml) {
-        UserService userService = lookupUserService();
+        UserService userService = ServiceLookup.lookupService(UserService.class, JndiConstants.USER_SERVICE);
         int id = 0;
         try {
             JAXBContext jc = JAXBContext.newInstance(User.class);
@@ -58,24 +59,8 @@ public class UserResource {
     @DELETE
     @Path("/{id}")
     public Response removeUserById(@PathParam("id") final int id) throws IOException {
-        UserService userService = lookupUserService();
+        UserService userService = ServiceLookup.lookupService(UserService.class, JndiConstants.USER_SERVICE);
         userService.removeUser(id);
         return Response.status(Response.Status.GONE).build();
     }
-
-    private void logUserRoles(SecurityContext sc) {
-        boolean isReader = sc.isUserInRole("reader");
-        boolean isAdministrator = sc.isUserInRole("administrator");
-        Principal p = sc.getUserPrincipal();
-        if (p != null) {
-            LOGGER.info("Principal " + p.getName() + " belongs to reader, administrator roles: " + isReader + ", " + isAdministrator);
-        } else {
-            LOGGER.info("No principal found. User roles: reader - " + isReader + ", administrator - " + isAdministrator);
-        }
-    }
-
-    private UserService lookupUserService() {
-        return ServiceLookup.lookupService(UserService.class, JndiConstants.USER_SERVICE);
-    }
-
 }

@@ -24,6 +24,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @Stateless
 public class MarvelCharacterServiceImpl implements MarvelCharacterService {
@@ -31,8 +33,9 @@ public class MarvelCharacterServiceImpl implements MarvelCharacterService {
     private static final String HOST = "gateway.marvel.com";
     private final String publicApiKey = System.getenv("MARVEL_API_KEY_PUBLIC");
     private final String privateApiKey = System.getenv("MARVEL_API_KEY_PRIVATE");
-    private final URLFactory urlFactory = new URLFactory(publicApiKey, privateApiKey);
+    private final URLFactory urlFactory = new URLFactory(privateApiKey, publicApiKey);
     private final Proxy proxy = null;
+    private static final Logger LOGGER = Logger.getLogger(MarvelCharacterServiceImpl.class.getName());
 
     @Override
     public List<MarvelCharacter> getCharacters(CharacterParameters characterParameters) throws IOException {
@@ -42,6 +45,8 @@ public class MarvelCharacterServiceImpl implements MarvelCharacterService {
 
     @Override
     public MarvelCharacter getCharacter(int id) throws IOException {
+        LOGGER.log(Level.INFO, publicApiKey);
+        LOGGER.log(Level.INFO, privateApiKey);
         CharacterParameters characterParameters = new CharacterParameters();
         characterParameters.setId(id);
         return getCharacters(characterParameters).get(0);
@@ -72,7 +77,8 @@ public class MarvelCharacterServiceImpl implements MarvelCharacterService {
     private HttpResponse getResponse(String url) throws IOException {
         if (proxy == null) {
             try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
-                HttpGet request = new HttpGet("http://" + HOST + url);
+                HttpGet request = new HttpGet("https://" + HOST + url);
+                LOGGER.log(Level.INFO, "https://" + HOST + url);
                 return httpClient.execute(request);
             }
         } else {

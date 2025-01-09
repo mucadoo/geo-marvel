@@ -22,7 +22,7 @@
             var myMap = init();
 
             <% for (Position p : positions) { %>
-            addPoint(myMap, <%= p.getLat() %>, <%= p.getLon() %>, <%= p.getUserId() %>);
+            addPoint(myMap, <%= p.getLatitude() %>, <%= p.getLongitude() %>, <%= p.getUserId() %>);
             <% } %>
 
             finalize(myMap);

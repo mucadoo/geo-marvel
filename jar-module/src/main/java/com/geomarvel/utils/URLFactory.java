@@ -1,6 +1,9 @@
 package com.geomarvel.utils;
 
 import com.geomarvel.entities.CharacterParameters;
+
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Formatter;
@@ -18,7 +21,7 @@ public class URLFactory {
         this.publicKey = publicKey;
     }
 
-    public String getCharactersURL(CharacterParameters params) {
+    public String getCharactersURL(CharacterParameters params) throws UnsupportedEncodingException {
         long timeStamp = System.currentTimeMillis();
         StringBuilder url = new StringBuilder(CHARACTERS_URL);
 
@@ -26,8 +29,8 @@ public class URLFactory {
             url.append("/").append(params.getId()).append("?");
         } else {
             url.append("?");
-            url.append(params.getName() == null ? "" : "name=" + params.getName() + "&");
-            url.append(params.getNameStartsWith() == null ? "" : "nameStartsWith=" + params.getNameStartsWith() + "&");
+            url.append(params.getName() == null ? "" : "name=" + URLEncoder.encode(params.getName(), "UTF-8") + "&");
+            url.append(params.getNameStartsWith() == null ? "" : "nameStartsWith=" + URLEncoder.encode(params.getNameStartsWith(), "UTF-8") + "&");
             url.append(params.getLimit() == null ? "" : "limit=" + params.getLimit() + "&");
         }
         url.append("apikey=").append(publicKey)
