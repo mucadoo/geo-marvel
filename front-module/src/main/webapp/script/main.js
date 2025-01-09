@@ -29,7 +29,7 @@ function addPoint(myMap, lat, lon, userId) {
             anchorYUnits: 'pixels',
             opacity: 0.75,
             src: 'media/map-pin.png',
-            scale: window.devicePixelRatio/2
+            scale: window.devicePixelRatio/4
         }))
     });
 
