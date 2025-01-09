@@ -33,6 +33,13 @@
             <type>war</type>
             <scope>runtime</scope>
         </dependency>
+        <dependency>
+            <groupId>com.geomarvel</groupId>
+            <artifactId>front-module</artifactId>
+            <version>1.0-SNAPSHOT</version>
+            <type>war</type>
+            <scope>runtime</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -43,6 +50,12 @@
                 <version>3.2.0</version>
                 <configuration>
                     <modules>
+                        <webModule>
+                            <groupId>com.geomarvel</groupId>
+                            <artifactId>front-module</artifactId>
+                            <bundleFileName>front.war</bundleFileName>
+                            <contextRoot>/front</contextRoot>
+                        </webModule>
                         <webModule>
                             <groupId>com.geomarvel</groupId>
                             <artifactId>rest-api-module</artifactId>
