@@ -11,8 +11,11 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.InetSocketAddress;
+import java.net.Proxy;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -23,6 +26,7 @@ public class MarvelCharacterServiceImpl implements MarvelCharacterService {
     private final String privateApiKey = System.getenv("MARVEL_API_KEY_PRIVATE");
     private final String publicApiKey = System.getenv("MARVEL_API_KEY_PUBLIC");
     private final URLFactory urlFactory = new URLFactory(privateApiKey, publicApiKey);
+    private final com.geomarvel.entities.Proxy proxy = null;
     private static final Logger LOGGER = Logger.getLogger(MarvelCharacterServiceImpl.class.getName());
 
     @Override
@@ -46,7 +50,18 @@ public class MarvelCharacterServiceImpl implements MarvelCharacterService {
 
     private String getURL(String urlString) throws IOException {
         URL url = new URL("https://" + HOST + urlString);
-        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+        HttpURLConnection conn;
+
+        if (proxy == null) {
+            conn = (HttpURLConnection) url.openConnection();
+        } else {
+            Proxy proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(this.proxy.getHost(), this.proxy.getPort()));
+            conn = (HttpURLConnection) url.openConnection(proxy);
+
+            String encoded = Base64.getEncoder().encodeToString((this.proxy.getUser() + ":" + this.proxy.getPass()).getBytes());
+            conn.setRequestProperty("Proxy-Authorization", "Basic " + encoded);
+        }
+
         conn.setRequestMethod("GET");
 
         int responseCode = conn.getResponseCode();

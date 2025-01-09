@@ -22,6 +22,8 @@ services:
       DB_NAME: "${DB_NAME}"
     env_file:
       - .env
+    volumes:
+      - ./ear-module/target/ear-module-1.0-SNAPSHOT.ear:/opt/jboss/wildfly/standalone/deployments/ear-module-1.0-SNAPSHOT.ear
 
   derby:
     build:

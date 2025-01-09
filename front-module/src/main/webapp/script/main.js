@@ -17,7 +17,7 @@ function init() {
 
 function addPoint(myMap, lat, lon, userId) {
     var iconFeature = new ol.Feature({
-        geometry: new ol.geom.Point([lon, lat]),
+        geometry: new ol.geom.Point(ol.proj.fromLonLat([lon, lat])), // Longitude, Latitude
         name: 'place',
         id: userId
     });
@@ -27,7 +27,8 @@ function addPoint(myMap, lat, lon, userId) {
             anchorXUnits: 'fraction',
             anchorYUnits: 'pixels',
             opacity: 0.75,
-            src: 'media/placeholder.png'
+            src: 'media/map-pin.svg',
+            scale: window.devicePixelRatio
         }))
     });
     iconFeature.setStyle(iconStyle);
@@ -68,8 +69,8 @@ function finalize(myMap) {
                         'placement': 'top',
                         'html': true,
                         'content': "<p><strong>" + data.firstName + " " + data.lastName + " - " + data.characterName + "</strong></p>\
-                            <img class='img-thumbnail img-responsive pull-left' src='" + data.characterImg + "'>\
-                            <p><strong>Description:</strong><small> " + data.characterDesc + "</small></p>"
+                            <img class='img-thumbnail img-responsive pull-left' src='" + data.characterImageUrl + "'>\
+                            <p><strong>Description:</strong><small> " + data.characterDescription + "</small></p>"
                     });
                     $(element).popover('show');
                 },
