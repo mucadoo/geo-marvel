@@ -44,14 +44,12 @@ services:
     environment:
       ARTEMIS_USER: admin
       ARTEMIS_PASSWORD: admin
+      EXTRA_ARGS: --http-host 0.0.0.0 --relax-jolokia --queues LogQueue
     ports:
       - "61616:61616"
       - "8161:8161"
-    volumes:
-      - ./broker.xml:/var/lib/artemis-instance/etc-override/broker.xml
-      - ./create-queue.sh:/etc/artemis-scripts/create-queue.sh
     healthcheck:
-      test: ["CMD-SHELL", "curl -u admin:admin -H origin:localhost http://0.0.0.0:8161/console || exit 1"]
+      test: ["CMD-SHELL", "curl http://0.0.0.0:8161/console || exit 1"]
       interval: 5s
       timeout: 3s
       retries: 10
