@@ -27,6 +27,8 @@ CREATE TABLE POSITION
 
 -- Insert Initial Positions
 INSERT INTO POSITION (LATITUDE, LONGITUDE, USER_ID)
-VALUES (40.712776, -74.005974, 1),
-       (34.052235, -118.243683, 2),
-       (37.774929, -122.419418, 3);
+VALUES (40.712776, -74.005974, 1),  -- New York City, USA
+       (-23.550520, -46.633308, 2), -- São Paulo, Brazil
+       (48.856613, 2.352222, 3),    -- Paris, France
+       (30.044420, 31.235712, 1),   -- Cairo, Egypt
+       (35.689487, 139.691711, 2); -- Tokyo, Japan
