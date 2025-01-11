@@ -11,9 +11,11 @@ CREATE TABLE "USER"
 
 -- Insert Initial Users
 INSERT INTO "USER" (USERNAME, PASSWORD_HASH, FIRST_NAME, LAST_NAME, MARVEL_CHARACTER_ID)
-VALUES ('admin', 'hashed_password', 'Admin', 'User', 1009368),
-       ('john_doe', 'hashed_password_john', 'John', 'Doe', 1009220),
-       ('jane_doe', 'hashed_password_jane', 'Jane', 'Doe', 1009610);
+VALUES ('admin', 'hashed_password', 'Bruce', 'Banner', 1009351),         -- Hulk
+       ('spider_man', 'hashed_password_spidey', 'Peter', 'Parker', 1009610), -- Spider-Man
+       ('iron_man', 'hashed_password_tony', 'Tony', 'Stark', 1009368),      -- Iron Man
+       ('captain_america', 'hashed_password_steve', 'Steve', 'Rogers', 1009220), -- Captain America
+       ('thor', 'hashed_password_thor', 'Thor', 'Odinson', 1009664);       -- Thor
 
 -- Create Positions Table
 CREATE TABLE POSITION
@@ -27,8 +29,8 @@ CREATE TABLE POSITION
 
 -- Insert Initial Positions
 INSERT INTO POSITION (LATITUDE, LONGITUDE, USER_ID)
-VALUES (40.712776, -74.005974, 1),  -- New York City, USA
-       (-23.550520, -46.633308, 2), -- São Paulo, Brazil
-       (48.856613, 2.352222, 3),    -- Paris, France
-       (30.044420, 31.235712, 1),   -- Cairo, Egypt
-       (35.689487, 139.691711, 2); -- Tokyo, Japan
+VALUES (40.712776, -74.005974, 1),  -- New York City, USA (Hulk)
+       (-23.550520, -46.633308, 2), -- São Paulo, Brazil (Spider-Man)
+       (48.856613, 2.352222, 3),    -- Paris, France (Iron Man)
+       (30.044420, 31.235712, 4),   -- Cairo, Egypt (Captain America)
+       (35.689487, 139.691711, 5);  -- Tokyo, Japan (Thor)
