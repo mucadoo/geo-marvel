@@ -21,7 +21,7 @@ check_derby_ready() {
 
   echo "$(date): Creating SQL file..." >> ${DEBUG_LOG}
   echo "CONNECT 'jdbc:derby://localhost:1527/${DB_NAME};user=admin;password=admin_password';" > $SQL_FILE
-  echo "VALUES SYSCS_UTIL.SYSCS_GET_DATABASE_PROPERTY('derby.user.blabal');" >> $SQL_FILE
+  echo "VALUES SYSCS_UTIL.SYSCS_GET_DATABASE_PROPERTY('derby.user.${DB_USER}');" >> $SQL_FILE
 
   echo "$(date): Attempting to connect to Derby and run the SQL query..." >> ${DEBUG_LOG}
   java -cp ${DERBY_LIB}/derbytools.jar org.apache.derby.tools.ij $SQL_FILE > $RESULT_FILE 2>> ${DEBUG_LOG}
